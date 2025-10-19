@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electoral Bond Case: Association for Democratic Reforms v. Union of India</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Root variables for theming */
+        :root {
+            --text-color: #e0e0e0; /* Dark mode text */
+            --background-color: #1a1a1a; /* Dark mode background */
+            --link-color: #FFFF00; /* Yellow links for dark mode */
+            --heading-color: #FFFFFF; /* Dark mode headings */
+            --meta-color: #b0b0b0; /* Dark mode meta info */
+            --card-background: rgba(26, 26, 26, 0.9); /* Dark mode content card */
+            --card-border: rgba(255, 255, 255, 0.1); /* Dark mode card border */
+            --mock-nav-background: rgba(26, 26, 26, 0.7); /* Dark mode mock nav */
+            --v-color: #DC143C; /* Crimson Red for 'v.' */
+            --ruling-highlight: #FFFF00; /* Yellow highlight for ruling */
+            --favored-text: #28a745; /* Green for favored opinion text */
+            --opposed-text: #dc3545; /* Red for opposed opinion text */
+            --yes-outline: #28a745; /* Green for those in favor */
+            --no-outline: #dc3545; /* Red for those opposed */
+            --concurring-outline: #6a5acd; /* Purple for concurring */
+            --date-color: #8A2BE2; /* BlueViolet for date */
+            --timeline-border: rgba(255, 255, 255, 0.15); /* Timeline border color */
+            --timeline-marker: #FFFF00; /* Timeline marker color (yellow) */
+        }
+
+        /* Light mode variables */
+        body.light-mode {
+            --text-color: #333333; /* Light mode text */
+            --background-color: #f0f2f5; /* Light mode background */
+            --link-color: #007bff; /* Blue links for light mode */
+            --heading-color: #1a1a1a; /* Light mode headings */
+            --meta-color: #666666; /* Light mode meta info */
+            --card-background: rgba(255, 255, 255, 0.9); /* Light mode content card */
+            --card-border: rgba(0, 0, 0, 0.1); /* Light mode card border */
+            --mock-nav-background: rgba(255, 255, 255, 0.7); /* Light mode mock nav */
+            --v-color: #DC143C; /* Crimson Red for 'v.' */
+            --ruling-highlight: #007bff; /* Blue highlight for light mode ruling */
+            --favored-text: #28a745; /* Green for favored opinion text */
+            --opposed-text: #dc3545; /* Red for opposed opinion text */
+            --yes-outline: #28a745; /* Green for those in favor */
+            --no-outline: #dc3545; /* Red for those opposed */
+            --concurring-outline: #6a5acd; /* Purple for concurring */
+            --date-color: #8A2BE2; /* BlueViolet for date */
+            --timeline-border: rgba(0, 0, 0, 0.15); /* Timeline border color */
+            --timeline-marker: #007bff; /* Timeline marker color (blue) */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            line-height: 1.8;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            box-sizing: border-box;
+            background-image: url('https://user-images.githubusercontent.com/97839659/251341142-2d93e18a-f5a6-4a4b-972a-609141f3e157.png'); /* Background image */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .content-card {
+            background-color: var(--card-background);
+            backdrop-filter: blur(10px); /* Frozen glass effect */
+            -webkit-backdrop-filter: blur(10px); /* For Safari */
+            border-radius: 12px;
+            padding: 50px 70px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 900px; /* Wider content card */
+            margin-top: 80px;
+            margin-bottom: 80px;
+            box-sizing: border-box;
+            z-index: 1;
+            border: 1px solid var(--card-border);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .back-link {
+            font-size: 1.1em;
+            color: var(--meta-color);
+            text-decoration: none;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--link-color);
+        }
+
+        .title {
+            font-size: 3.2em;
+            font-weight: 700;
+            color: var(--heading-color);
+            margin: 0;
+            line-height: 1.3;
+            transition: color 0.3s;
+        }
+
+        .title .v-text {
+            color: var(--v-color);
+            font-style: italic;
+        }
+
+        .meta-info {
+            font-size: 1.1em;
+            color: var(--meta-color);
+            margin-top: 15px;
+            transition: color 0.3s;
+        }
+
+        .meta-info .date {
+            color: var(--date-color);
+            font-weight: 500;
+        }
+
+        .meta-info a {
+            color: var(--link-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .meta-info a:hover {
+            text-decoration: underline;
+        }
+
+        p {
+            font-size: 1.3em;
+            margin-bottom: 2.2em;
+            line-height: 1.8;
+        }
+
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .mock-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: var(--mock-nav-background);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            box-sizing: border-box;
+            justify-content: space-between;
+            color: var(--meta-color);
+            z-index: 1000;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .mock-nav .left-section,
+        .mock-nav .right-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .mock-nav .left-section .nav-icon {
+            cursor: pointer;
+            font-size: 1.2em;
+            color: var(--meta-color);
+            transition: color 0.3s;
+        }
+        .mock-nav .left-section .nav-icon:hover {
+            color: var(--link-color);
+        }
+
+        .mock-nav .center-text {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 500;
+            color: var(--heading-color);
+            transition: color 0.3s;
+        }
+
+        /* Toggle switch styles */
+        .theme-toggle-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 24px;
+        }
+
+        .theme-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(16px);
+        }
+
+        .slider.round {
+            border-radius: 24px;
+        }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+        .justice-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px 40px;
+            margin: 50px 0;
+            padding: 30px 0;
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .justice-card {
+            text-align: center;
+            flex: 0 0 auto;
+            width: 120px;
+        }
+
+        .justice-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid transparent;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: border-color 0.3s, filter 0.3s;
+        }
+
+        .justice-card.favored img {
+            border-color: var(--yes-outline);
+        }
+
+        .justice-card.opposed img {
+            border-color: var(--no-outline);
+        }
+
+        .justice-card.concurring img {
+             border-color: var(--concurring-outline);
+        }
+
+        .justice-card p {
+            font-size: 0.9em;
+            margin-top: 10px;
+            margin-bottom: 0;
+            line-height: 1.3;
+            color: var(--meta-color);
+            transition: color 0.3s;
+        }
+
+        .ruling-info {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .ruling-text {
+            background-color: var(--ruling-highlight);
+            color: #1a1a1a;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .intro-section {
+            margin-bottom: 30px;
+            font-size: 1.3em;
+        }
+
+        /* --- New Case Details Section Styling --- */
+        .case-overview-divider {
+            border-top: 1px solid var(--card-border); /* Thin line divider */
+            margin: 40px 0;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .case-details-summary {
+            font-size: 1.0em; /* Smaller font as requested */
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* Spacing between detail rows */
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Two columns */
+            gap: 20px; /* Space between items in a row */
+        }
+
+        .detail-item-single {
+            grid-column: 1 / -1; /* Make it span full width */
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: var(--link-color); /* Highlight detail labels */
+            transition: color 0.3s;
+        }
+
+        .detail-value {
+            color: var(--text-color);
+        }
+        .detail-value ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .detail-value ul li {
+            margin-bottom: 5px;
+            line-height: 1.5; /* Adjust line height for lists */
+        }
+        .detail-value ul li:last-child {
+            margin-bottom: 0;
+        }
+
+        .judge-opinion-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .judge-opinion-list .opinion-favored {
+            color: var(--favored-text);
+            font-weight: 500;
+        }
+        .judge-opinion-list .opinion-opposed {
+            color: var(--opposed-text);
+            font-weight: 500;
+        }
+
+        .acts-citations-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .acts-citations-grid h4 {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: var(--heading-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border); /* Underline for acts/citations headers */
+            padding-bottom: 5px;
+        }
+
+        .acts-citations-grid ul {
+            list-style: decimal; /* Serial numbers */
+            padding-left: 20px;
+            margin: 0;
+        }
+        .acts-citations-grid ul li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+            color: var(--meta-color);
+        }
+        .acts-citations-grid ul li a {
+            color: var(--link-color);
+        }
+
+        /* --- Case Progression Timeline --- */
+        .timeline-section {
+            margin: 50px 0;
+            padding: 40px 0;
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+            transition: border-color 0.3s;
+        }
+
+        .timeline-section h3 {
+            font-size: 1.8em;
+            color: var(--heading-color);
+            text-align: center;
+            margin-bottom: 40px;
+            transition: color 0.3s;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--timeline-border);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+            transition: background 0.3s;
+        }
+
+        .timeline-event {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-event::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            right: -8px;
+            background-color: var(--timeline-marker);
+            border: 2px solid var(--timeline-border);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .timeline-event.left {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-event.right {
+            left: 50%;
+        }
+
+        .timeline-event.right::after {
+            left: -8px;
+        }
+
+        .timeline-event.left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid var(--card-background);
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent var(--card-background);
+        }
+
+        .timeline-event.right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid var(--card-background);
+            border-width: 10px 10px 10px 0;
+            border-color: transparent var(--card-background) transparent transparent;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: var(--card-background);
+            position: relative;
+            border-radius: 6px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .timeline-content h4 {
+            margin-top: 0;
+            color: var(--link-color);
+            font-size: 1.2em;
+        }
+        .timeline-content p {
+            font-size: 0.95em;
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+        .timeline-content span {
+            display: block;
+            font-size: 0.8em;
+            color: var(--meta-color);
+            margin-top: 5px;
+        }
+
+        /* Responsive timeline */
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            .timeline-event {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-event::before {
+                left: 60px;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent var(--card-background) transparent transparent;
+            }
+            .timeline-event.right {
+                left: 0%;
+            }
+            .timeline-event.left::after,
+            .timeline-event.right::after {
+                left: 15px;
+            }
+        }
+
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="mock-nav">
+        <div class="left-section">
+            <span class="nav-icon" onclick="alert('Navigating Back!')">&lt;</span>
+            <span class="nav-icon" onclick="alert('Navigating Forward!')">&gt;</span>
+            <span class="nav-icon" onclick="alert('Refreshing Page!')">&#x21bb;</span>
+        </div>
+        <div class="center-text">Ramsey</div>
+        <div class="right-section">
+            <div class="theme-toggle-wrapper">
+                <label class="theme-toggle">
+                    <input type="checkbox" id="theme-switch">
+                    <span class="slider round"></span>
+                </label>
+                <span>☀️/🌙</span>
+            </div>
+            <span class="nav-icon">&#x2630;</span> <span class="nav-icon">&#x2716;</span>
+        </div>
+    </div>
+    <div class="container">
+        <div class="content-card">
+            <header class="header">
+                <a href="#" class="back-link">← Home</a>
+                <h1 class="title">Electoral Bond Case: Association for Democratic Reforms <span class="v-text">v.</span> Union of India</h1>
+                <p class="meta-info"><span class="date">Delivered: February 15, 2024</span> / 5-Judge Constitution Bench</p>
+            </header>
+
+            <div class="justice-section">
+                <div class="justice-card favored">
+                    <img src="https://via.placeholder.com/100/28a745/FFFFFF?text=CJI+DYC" alt="Justice D.Y. Chandrachud">
+                    <p>CJI D.Y. Chandrachud</p>
+                </div>
+                <div class="justice-card concurring">
+                    <img src="https://via.placeholder.com/100/6a5acd/FFFFFF?text=J+SK" alt="Justice Sanjiv Khanna">
+                    <p>Justice Sanjiv Khanna</p>
+                </div>
+                <div class="justice-card favored">
+                    <img src="https://via.placeholder.com/100/28a745/FFFFFF?text=J+BRG" alt="Justice B.R. Gavai">
+                    <p>Justice B.R. Gavai</p>
+                </div>
+                <div class="justice-card favored">
+                    <img src="https://via.placeholder.com/100/28a745/FFFFFF?text=J+JBP" alt="Justice J.B. Pardiwala">
+                    <p>Justice J.B. Pardiwala</p>
+                </div>
+                 <div class="justice-card favored">
+                    <img src="https://via.placeholder.com/100/28a745/FFFFFF?text=J+MM" alt="Justice Manoj Misra">
+                    <p>Justice Manoj Misra</p>
+                </div>
+            </div>
+
+            <div class="ruling-info">
+                Ruling: <span class="ruling-text">5-0 Unanimous</span>
+            </div>
+
+            <main>
+                <div class="intro-section">
+                    <p>The Supreme Court of India, in a landmark verdict on February 15, 2024, unanimously struck down the Electoral Bond Scheme as unconstitutional. The five-judge Constitution Bench held that the scheme violated the citizens' right to information under Article 19(1)(a) of the Constitution.</p>
+                </div>
+
+                <div class="case-overview-divider"></div> <div class="case-details-summary">
+                    <div class="detail-row">
+                        <div>
+                            <span class="detail-label">Plaintiff</span><br>
+                            <span class="detail-value">Association for Democratic Reforms (ADR) & Others</span>
+                        </div>
+                        <div>
+                            <span class="detail-label">Defendant</span><br>
+                            <span class="detail-value">Union of India</span>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div>
+                            <span class="detail-label">Case Type</span><br>
+                            <span class="detail-value">Public Interest Litigation (PIL)</span>
+                        </div>
+                        <div>
+                            <span class="detail-label">Year It Took</span><br>
+                            <span class="detail-value">2017 (Scheme launched) - 2024 (Decision)</span>
+                        </div>
+                    </div>
+                    <div class="detail-item-single">
+                        <span class="detail-label">Judges & Opinions</span>
+                        <ul class="detail-value judge-opinion-list">
+                            <li>CJI D.Y. Chandrachud <span class="opinion-favored">Favored</span></li>
+                            <li>Justice Sanjiv Khanna <span class="opinion-favored">Favored (Concurring)</span></li>
+                            <li>Justice B.R. Gavai <span class="opinion-favored">Favored</span></li>
+                            <li>Justice J.B. Pardiwala <span class="opinion-favored">Favored</span></li>
+                            <li>Justice Manoj Misra <span class="opinion-favored">Favored</span></li>
+                            </ul>
+                    </div>
+                    <div class="detail-row acts-citations-grid">
+                        <div>
+                            <h4>Acts & Sections Used [ 4 ]</h4>
+                            <ul class="detail-value">
+                                <li>Representation of the People Act, 1951</li>
+                                <li>Companies Act, 2013</li>
+                                <li>Finance Act, 2017</li>
+                                <li>Income Tax Act, 1961</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Key Citations [ 3 ]</h4>
+                            <ul class="detail-value">
+                                <li><a href="#">PUCL v. Union of India (2002)</a></li>
+                                <li><a href="#">Union of India v. Association for Democratic Reforms (2002)</a></li>
+                                <li><a href="#">K.S. Puttaswamy v. Union of India (2017)</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <p>Chief Justice D.Y. Chandrachud, authoring the main opinion for himself and Justices Gavai, Pardiwala, and Misra, stated that the scheme's anonymity clause was antithetical to the principles of free and fair elections. Justice Sanjiv Khanna delivered a separate but concurring opinion, agreeing with the majority's conclusion but providing his own reasons for the unconstitutionality of the scheme.</p>
+
+                <p>The Court directed the State Bank of India (SBI) to immediately stop issuing Electoral Bonds and to submit details of all electoral bonds purchased since April 12, 2019, to the Election Commission of India (ECI) by March 6, 2024. The ECI was then mandated to publish this information on its official website by March 13, 2024.</p>
+
+                <div class="image-container">
+                    <img src="https://via.placeholder.com/700x400/87CEEB/FFFFFF?text=Electoral+Bond+Verdict+Graphic" alt="Graphic depicting the Electoral Bond Verdict">
+                </div>
+
+                <p>This judgment has been widely hailed as a significant step towards greater transparency in political funding. It has far-reaching implications for Indian democracy, potentially reshaping how political parties receive donations and enhancing accountability. The Court's emphasis on the right to know as a fundamental aspect of a vibrant democracy underscores the importance of an informed citizenry for electoral choices.</p>
+
+                <p>The immediate impact of the verdict included the disclosure of names of donors and political parties, leading to public scrutiny and debate over past contributions. Legal experts and civil society organizations have praised the judgment, noting its potential to curb corruption and reduce the influence of corporate funding in elections. The ruling also prompted discussions about future reforms in election finance laws.</p>
+
+                <div class="timeline-section">
+                    <h3>Case Progression Timeline</h3>
+                    <div class="timeline">
+                        <div class="timeline-event left">
+                            <div class="timeline-content">
+                                <h4>Introduction of Electoral Bond Scheme</h4>
+                                <p>The Finance Act, 2017, passed as a money bill, introduced the Electoral Bond Scheme. This allowed for anonymous donations to political parties.</p>
+                                <span>January 29, 2018</span>
+                            </div>
+                        </div>
+                        <div class="timeline-event right">
+                            <div class="timeline-content">
+                                <h4>First PIL filed by ADR</h4>
+                                <p>Association for Democratic Reforms (ADR) files a Public Interest Litigation challenging the scheme's opacity and potential for misuse.</p>
+                                <span>2017-2018</span>
+                            </div>
+                        </div>
+                         <div class="timeline-event left">
+                            <div class="timeline-content">
+                                <h4>Interim Order by SC</h4>
+                                <p>Supreme Court passes an interim order directing political parties to submit details of electoral bonds to the ECI in sealed covers.</p>
+                                <span>April 12, 2019</span>
+                            </div>
+                        </div>
+                        <div class="timeline-event right">
+                            <div class="timeline-content">
+                                <h4>Hearing before Constitution Bench</h4>
+                                <p>A 5-judge Constitution Bench commences detailed hearings on the petitions challenging the scheme.</p>
+                                <span>October - November 2023</span>
+                            </div>
+                        </div>
+                        <div class="timeline-event left">
+                            <div class="timeline-content">
+                                <h4>Judgment Delivered: Scheme Struck Down</h4>
+                                <p>The Supreme Court unanimously strikes down the Electoral Bond Scheme as unconstitutional, violating the right to information.</p>
+                                <span>February 15, 2024</span>
+                            </div>
+                        </div>
+                        <div class="timeline-event right">
+                            <div class="timeline-content">
+                                <h4>SBI Directed to Disclose Data</h4>
+                                <p>Court orders State Bank of India to submit all electoral bond data to ECI by March 6, 2024, for public disclosure.</p>
+                                <span>February 15, 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        const themeSwitch = document.getElementById('theme-switch');
+        const body = document.body;
+
+        // Function to set theme
+        function setTheme(isLight) {
+            if (isLight) {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+            } else {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+            }
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+
+        // Set initial theme based on local storage or device preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            themeSwitch.checked = (savedTheme === 'light');
+            setTheme(savedTheme === 'light');
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            themeSwitch.checked = true;
+            setTheme(true);
+        } else {
+            themeSwitch.checked = false;
+            setTheme(false);
+        }
+
+        // Listen for changes from the toggle switch
+        themeSwitch.addEventListener('change', () => {
+            setTheme(themeSwitch.checked);
+        });
+
+        // Listen for changes in OS preference (if no saved theme)
+        window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', event => {
+            if (!localStorage.getItem('theme')) {
+                themeSwitch.checked = event.matches;
+                setTheme(event.matches);
+            }
+        });
+
+        // Nav icons (just alerts for now)
+        document.querySelector('.left-section .nav-icon:nth-child(1)').addEventListener('click', () => alert('Navigating Back!'));
+        document.querySelector('.left-section .nav-icon:nth-child(2)').addEventListener('click', () => alert('Navigating Forward!'));
+        document.querySelector('.left-section .nav-icon:nth-child(3)').addEventListener('click', () => alert('Refreshing Page!'));
+
+    </script>
+</body>
+</html>
